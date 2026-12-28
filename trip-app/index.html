@@ -1,133 +1,157 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>家族の東京旅行</title>
-<meta name="claude:search" content="A shared family trip planner in Japanese for a three-day Tokyo trip. Five family members suggest dates, places and meals, vote on each idea, and move decided ones into a day-by-day itinerary, with a packing and to-do checklist. Phone layout with a peach dawn skyline and a red tower. Also known as a group travel poll, itinerary or tabi no shiori.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<meta name="claude:search" content="A shared family trip planner in Japanese for a three-day Tokyo trip. Family members post places, meals and dates in one tap, heart the ones they like, and move favourites into a day-by-day itinerary, with a shared to-do and packing list. A short how-to opens on the first visit. A bright yellow phone app with illustrated cards and bottom tabs. Also known as a group travel poll, itinerary or tabi no shiori.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#24101f);--ink:light-dark(#3b1533,#ffeae2);--soft:light-dark(#ffece4,#3a1c32);--sub:light-dark(#76526c,#d6b3c6);--red:light-dark(#c92a1a,#ff8a72);--on:light-dark(#fff,#2a0f1f);--line:light-dark(#e9cfc8,#5b3850)}
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#141c44);--card:light-dark(#fff,#222d63);--ink:light-dark(#1b2557,#fff6d6);--sub:light-dark(#5a6185,#b9c1ea);--hot:light-dark(#d81e56,#ff7fa3);--on:light-dark(#fff,#2b0615);--line:light-dark(#dfe2f0,#3c4886);--in:light-dark(#f3f4fb,#18214f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
-.in{max-width:760px;margin:auto;padding-inline:16px}
-header{background:#ffc9b2;color:#3b1533;position:relative;overflow:hidden;height:220px}
-header svg{position:absolute;inset:0;width:100%;height:100%}
-header .in{position:relative;padding-top:22px}
-h1{font-size:34px;font-weight:900;line-height:1.1;margin:0 0 6px}
-header p{margin:0;font-weight:700}
-h2{font-size:21px;font-weight:900;margin:30px 0 8px}
-h3{font-size:18px;font-weight:700;margin:0;overflow-wrap:anywhere}
-p{margin:6px 0}.sub{color:var(--sub);font-size:14px}
-button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:12px}
-button{border:1.5px solid var(--line);background:var(--bg);padding:6px 14px;font-weight:700;cursor:pointer}
-button.go,button[aria-pressed=true],button[aria-selected=true]{background:var(--red);border-color:var(--red);color:var(--on)}
-button:disabled{opacity:.5}
-button.txt{border:0;background:none;color:var(--sub);padding-inline:6px;font-size:14px}
-input,select{font-size:16px;border:1.5px solid var(--line);background:var(--bg);padding:6px 12px;width:100%}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.who{background:var(--soft);padding-block:12px}
-#tabs{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1.5px solid var(--line);padding-block:8px}
-#tabs .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tabs button{padding-inline:2px}
-form{background:var(--soft);border-radius:18px;padding:14px;display:grid;gap:10px;margin-top:18px}
-label{display:grid;gap:3px;font-size:14px;font-weight:700}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-article{padding:16px 0;border-bottom:1.5px solid var(--line)}
-.v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.v button{padding-inline:2px}
-.pip{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 14px}.pip b{color:var(--red)}
-.all{color:var(--red);font-weight:900}
-.day{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 12px;align-items:center}
-.day input{padding-inline:8px}
-.todo{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1.5px solid var(--line);padding:8px 0}
-.todo input{width:26px;min-height:26px;height:26px;accent-color:var(--red);margin:auto}.done span:first-child{text-decoration:line-through;opacity:.65}
-.empty{background:var(--soft);border-radius:18px;padding:22px 16px;margin-top:18px}
-#st{background:var(--ink);color:var(--bg);padding:10px 0;font-size:14px}
-#toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:500px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;z-index:5}
-main{padding-bottom:90px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.w{max-width:560px;margin:auto;padding-inline:16px}
+button,input{font:inherit;color:inherit;min-height:44px}button{border:0;background:none;cursor:pointer;font-weight:700;padding:0 12px;border-radius:22px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input{font-size:16px;width:100%;border:0;border-radius:14px;background:var(--in);padding:10px 14px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:16px}
+h1{font-size:32px;font-weight:900;line-height:1.1;margin:0}h2{font-size:20px;font-weight:900;margin:24px 0 10px}h3{font-size:18px;font-weight:700;line-height:1.35;margin:0;overflow-wrap:anywhere}p{margin:4px 0}
+#when{padding:0;text-align:start;min-height:32px;text-decoration:underline;text-underline-offset:4px}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;font-weight:900;color:#fff;flex:none}.av.off{background:none!important;color:var(--sub);border:1.5px dashed var(--sub)}
+#me{padding:0;min-width:44px}#me .av{width:44px;height:44px;font-size:19px}
+main{padding-bottom:170px;padding-top:14px}
+.c{background:var(--card);border-radius:22px;margin-bottom:12px;display:grid;grid-template-columns:92px minmax(0,1fr) 68px;overflow:hidden}
+.c>svg{width:92px;height:100%;min-height:112px}.c .m{padding:12px 4px 12px 14px;text-align:start;border-radius:0;font-weight:500;display:block}
+.fs{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.h{flex-direction:column;display:flex;align-items:center;justify-content:center;padding:0;border-radius:0;font-weight:900}
+.h svg{width:34px;fill:none;stroke:var(--hot);stroke-width:2.2}.h[aria-pressed=true] svg{fill:var(--hot)}
+.ok{display:inline-block;background:var(--hot);color:var(--on);font-weight:900;border-radius:10px;padding:0 9px;font-size:14px}
+.sub{color:var(--sub);font-size:14px}.box{background:var(--card);border-radius:22px;padding:4px 16px;margin-bottom:12px}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1.5px solid var(--line)}.li:last-child{border:0}
+.li input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--hot)}.li input[type=time]{width:112px;padding:8px}.dn{text-decoration:line-through;opacity:.6}
+.li label{padding-block:8px;overflow-wrap:anywhere}
+#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1.5px solid var(--line);z-index:3}#bar .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:8px}
+#bar button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+#fab{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--hot);color:var(--on);font-size:18px;font-weight:900;height:56px;padding:0 26px;border-radius:28px;z-index:3;white-space:nowrap}
+dialog{border:0;color:var(--ink);background:var(--card);width:100%;max-width:560px;margin:auto auto 0;border-radius:26px 26px 0 0;padding:20px 16px 28px;max-height:88%;overflow:auto}dialog::backdrop{background:#0a1030a6}
+dialog h2{margin:0 0 12px}.top{display:flex;justify-content:space-between;align-items:start}
+#how ol{list-style:none;counter-reset:n;margin:14px 0;padding:0;display:grid;gap:12px}#how li{counter-increment:n;padding-inline-start:48px;position:relative}#how li b{display:block;font-size:18px}#how li::before{content:counter(n);position:absolute;inset-inline-start:0;top:4px;width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.chips button,.b{background:var(--in)}.go{background:var(--hot)!important;color:var(--on);width:100%;margin-top:10px;min-height:50px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+#st{background:var(--ink);color:var(--bg);font-size:14px;padding:9px 0}#toast{position:fixed;inset:auto 16px 144px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;z-index:9;text-align:center;font-weight:700}
 </style></head><body>
-<header>
-<svg viewBox="0 0 760 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd9c4"/><stop offset="1" stop-color="#ffab93"/></linearGradient></defs>
-<path fill="url(#s)" d="M0 0h760v220H0z"/><circle cx="560" cy="142" r="58" fill="#fff3df"/>
-<path fill="#f39a88" d="M0 176h40v-22h46v14h38v-32h34v28h60v-16h44v24h52v-40h36v30h58v-18h40v26h54v-34h40v24h60v-14h50v28h50v-36h38v84H0z"/>
-<g fill="none" stroke="#a8466a" stroke-width="4"><circle cx="478" cy="158" r="36"/><path d="M478 122v72M442 158h72M453 133l50 50M503 133l-50 50M478 158l-20 62M478 158l20 62"/></g>
-<g fill="#c92a1a"><path d="M661 30h4l3 48h-10z"/><path d="M656 76h14l4 34h-22z"/><path d="M646 108h34v11h-34z" fill="#fff3df"/><path d="M650 119h26c4 40 16 74 36 101h-20c-8-22-18-34-29-34s-21 12-29 34h-20c20-27 32-61 36-101z"/></g>
-<path d="M663 30h2l3 48h2l4 32h-11zM663 119h13c4 40 16 74 36 101h-20c-8-22-18-34-29-34z" fill="#8f1b1c" opacity=".45"/>
-<path d="M640 158h46M634 178h58" stroke="#fff3df" stroke-width="4"/>
-<path fill="#5c2148" d="M0 206h70v-14h52v10h80v-18h40v16h90v-10h60v14h110v-12h50v12h208v16H0z"/></svg>
-<div class="in"><h1>家族の東京旅行</h1><p id="dates">2泊3日</p></div></header>
-<div id="st" role="status"><div class="in">みんなのデータを読み込んでいます…</div></div>
-<div class="who"><div class="in"><div class="row" style="justify-content:space-between"><b>だれとして投票する？</b><button class="txt" id="ed">名前を変える</button></div>
-<div class="row" id="who"></div><p class="sub">スマホがない人の分は、その人の名前を選べば代わりに投票できます。</p>
-<form id="nf" hidden><div id="ns" class="two"></div><button class="go">名前を保存</button></form></div></div>
-<nav id="tabs"><div class="in" role="tablist"><button role="tab" data-t="ideas">案と投票</button><button role="tab" data-t="plan">しおり</button><button role="tab" data-t="prep">準備</button></div></nav>
-<main class="in">
-<section id="ideas"><form id="f1"><div class="two"><label>種類<select id="cat"><option>行きたい所</option><option>ごはん</option><option>日程</option><option>その他</option></select></label><label id="ld" hidden>出発する日<input type="date" id="sd"></label></div>
-<label id="lt">案<input id="ti" maxlength="60" placeholder="例：浅草で食べ歩き"></label><label>ひとこと（なくてもOK）<input id="no" maxlength="120"></label><button class="go">案を出す</button></form><div id="il"></div></section>
-<section id="plan" hidden><div id="pl"></div><form id="f2"><b>決まっている予定を入れる</b><label>予定<input id="pt" maxlength="60" placeholder="例：ホテルにチェックイン"></label><div class="two"><label>日<select id="pd"><option value="1">1日目</option><option value="2">2日目</option><option value="3">3日目</option></select></label><label>時間<input type="time" id="pc"></label></div><button class="go">予定に入れる</button></form></section>
-<section id="prep" hidden><form id="f3"><label>やること・持ち物<input id="tt" maxlength="60" placeholder="例：モバイルバッテリー"></label><label>担当<select id="tw"></select></label><button class="go">追加</button></form><div id="tl"></div></section>
-</main><div id="toast" role="alert" hidden></div>
+<div id="st" role="status"><div class="w"></div></div>
+<header><div class="w"><div><h1>東京旅行</h1><button id="when"></button></div><div style="display:flex;gap:6px;align-items:center;flex:none"><button id="hb" style="background:var(--card)">使い方</button><button id="me" aria-label="自分と家族の名前"></button></div></div></header>
+<main class="w"><section id="ideas"></section><section id="plan" hidden></section><section id="prep" hidden></section></main>
+<button id="fab"></button>
+<nav id="bar"><div class="w" role="tablist"><button role="tab" data-t="ideas">みんなの案</button><button role="tab" data-t="plan">しおり</button><button role="tab" data-t="prep">準備</button></div></nav>
+<dialog id="add" aria-labelledby="ah"><div class="top"><h2 id="ah"></h2><button class="b" data-x>閉じる</button></div>
+<div id="kd" class="chips"></div><div id="qh" class="sub">タップするとすぐ入ります</div><div id="qk" class="chips"></div>
+<form id="af"><input id="tx" maxlength="60" aria-label="内容"><button class="go">これを入れる</button></form>
+<form id="df"><label class="sub">出発する日<input type="date" id="sd"></label><button class="go">この日程を出す</button></form></dialog>
+<dialog id="one" aria-labelledby="oh"><div class="top"><h2 id="oh"></h2><button class="b" data-x>閉じる</button></div><div id="ob"></div></dialog>
+<dialog id="how" aria-labelledby="hh"><h2 id="hh">このアプリの使い方</h2><p>家族みんなで、旅行の行き先を決めるアプリです。</p>
+<ol><li><b>名前を入れる</b>最初の1回だけです。次からは聞かれません。</li><li><b>行きたい所を出す</b>下の「＋ 案を出す」から、候補をタップします。自分で書いてもOKです。</li><li><b>ハートを押す</b>行きたい案の右のハートを押してください。もう一度押すと取り消せます。</li><li><b>しおりに入れる</b>案の名前をタップして、何日目に行くか選びます。</li></ol>
+<p class="sub">持ち物ややることは「準備」にまとめます。ほかの人が入れた内容も自動で出てきます。</p><button class="go" data-x>わかった！</button></dialog>
+<dialog id="ppl" aria-labelledby="ph"><div class="top"><h2 id="ph">あなたはだれ？</h2><button class="b" data-x>閉じる</button></div><div id="pb" class="chips"></div>
+<form id="pf"><input id="nn" maxlength="10" placeholder="名前を入力" aria-label="名前"><button class="go">この名前ではじめる</button><button type="button" id="kid" class="b" style="width:100%;margin-top:8px">スマホがない家族として追加</button></form><div id="ed"></div></dialog>
+<div id="toast" role="alert" hidden></div>
 <script>{
-const $=i=>document.getElementById(i),M=['m1','m2','m3','m4','m5'],V=[['yes','行きたい','○'],['ok','まあOK','△'],['no','パス','×']],
-C=['日程','行きたい所','ごはん','その他'],PRE=['パークチケットを買う','ホテルを予約する','行き帰りの切符を取る','パークの公式アプリを入れる','モバイルバッテリー','あたたかい上着・カイロ','常備薬・保険証'];
-const D={members:{},ideas:{},votes:{},todos:{},trip:{}},ok=new Set();let db=null,late=false,dead=false,wait=false;
+// ログインなし版の設定。Firebase Realtime Database の URL を入れると有効になる。
+// 旅行ごとの合い言葉はここに書かず、家族に送るリンクの #t=... に入れる。
+const FIREBASE_URL='';
+const $=i=>document.getElementById(i),KEYS=['members','ideas','votes','todos','trip'],HUE=['#d81e56','#0b7285','#7a3fc4','#b3480b','#2f6b2f','#30489e'],FAMILY=5;
+const D={};KEYS.forEach(k=>D[k]={});let live=false,dead='',slow=false,wait=false,tab='ideas',kind='行きたい所',cur=null,asked=false;
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-let me=M.includes(get('trip-me'))?get('trip-me'):null;
-const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null&&x!==false));return e};
-const S=x=>typeof x==='string'?x:'',nm=m=>S(D.members[m]?.name)||'家族'+m[1];
-const day=(s,n=0)=>{const a=/^(\d{4})-(\d\d)-(\d\d)$/.exec(S(s));if(!a)return'';const d=new Date(+a[1],a[2]-1,+a[3]+n);return `${d.getMonth()+1}/${d.getDate()}(${'日月火水木金土'[d.getDay()]})`};
-const span=s=>day(s)+'〜'+day(s,2);
-let tm;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,4500)};
-const ready=()=>{if(db&&!dead&&ok.size===5)return true;toast('まだつながっていません。少し待ってからもう一度押してください。');return false};
+let me=get('trip-me');
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null&&x!==false&&x!==''));return e};
+const S=x=>typeof x==='string'?x:'',obj=x=>x&&typeof x==='object'?x:{};
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(36).padStart(2,'0')).join('');
+// ---- 保存先:Claude / Firebase / お試し(この画面だけ)
+const claudeStore=async()=>{const db=await window.claude.use('db');if(!db)return null;return{start(cb,bad){const ok=new Set();for(const k of KEYS)db.collection(k).onSnapshot(s=>{D[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)ok.add(k);cb(ok.size===KEYS.length)},()=>bad())},set:(p,d)=>db.doc(p).set(d),update:(p,d)=>db.doc(p).update(d),del:p=>db.doc(p).delete()}};
+const fireStore=key=>{const base=FIREBASE_URL.replace(/\/+$/,'')+'/trips/'+key,url=p=>base+(p?'/'+p:'')+'.json';let T={};
+ const call=async(m,p,d)=>{const r=await fetch(url(p),{method:m,body:d===undefined?undefined:JSON.stringify(d)});if(!r.ok)throw{code:'http'}};
+ const putAt=(path,v)=>{const s=path.split('/').filter(Boolean);if(!s.length){T=obj(v);return}let o=T;for(const k of s.slice(0,-1))o=o[k]=obj(o[k]);if(v===null)delete o[s.at(-1)];else o[s.at(-1)]=v};
+ return{start(cb,bad){const es=new EventSource(url('')),done=()=>{KEYS.forEach(k=>D[k]=obj(T[k]));cb(true)};
+ es.addEventListener('put',e=>{const x=JSON.parse(e.data);putAt(x.path,x.data);done()});es.addEventListener('patch',e=>{const x=JSON.parse(e.data);for(const k in x.data)putAt(x.path+'/'+k,x.data[k]);done()});
+ es.addEventListener('cancel',()=>{es.close();bad()});es.onerror=()=>{if(es.readyState===2)bad()}},set:(p,d)=>call('PUT',p,d),update:(p,d)=>call('PATCH',p,d),del:p=>call('DELETE',p)}};
+const tryStore=()=>{let cb;const w=(p,f)=>{const[a,b]=p.split('/');D[a]={...D[a]};f(D[a],b);cb(true)};return{start(c){cb=c;c(true)},set:async(p,d)=>w(p,(o,k)=>o[k]=d),update:async(p,d)=>w(p,(o,k)=>o[k]={...o[k],...d}),del:async p=>w(p,(o,k)=>delete o[k])}};
+let db=null,note='';
+// ---- 共通
+let tm;const toast=s=>{const t=$('toast');(document.querySelector('dialog[open]')||document.body).append(t);t.textContent=s;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,3000)};
 const busy=new Set();
-async function save(key,fn){if(!ready()||busy.has(key))return false;busy.add(key);try{await fn();return true}catch(e){toast(e?.code==='invalid_argument'?'保存できませんでした。編集者として招待されているか確認してください。':e?.code==='quota_exceeded'?'保存できる量がいっぱいです。':'保存できませんでした。もう一度試してください。');return false}finally{busy.delete(key)}}
-const vote=(i,m)=>D.votes[i+'_'+m]?.v;
-const del=(b,fn)=>{if(b.dataset.a)fn();else{b.dataset.a=1;b.textContent='もう一度押すと消えます'}};
-const rm=i=>save(i,async()=>{for(const m of M)if(vote(i,m))await db.doc('votes/'+i+'_'+m).delete();await db.doc('ideas/'+i).delete()});
-const upd=(i,d)=>save(i,()=>db.doc('ideas/'+i).update(d));
-function idea([i,x]){
- const y=M.filter(m=>vote(i,m)==='yes').length,left=M.filter(m=>!vote(i,m)),t=x.cat==='日程'?span(x.start):S(x.title);
- const all=!left.length&&!M.some(m=>vote(i,m)==='no');
- const act=x.cat==='日程'?[el('button',{onclick:()=>save(i,async()=>{await db.doc('trip/info').set({start:x.start});toast(t+' に決まりました')})},D.trip.info?.start===x.start?'この日程に決定済み':'この日程に決める')]
- :[1,2,3].map(n=>el('button',{onclick:async()=>{if(await upd(i,{day:n}))toast(n+'日目のしおりに入れました')}},n+'日目に入れる'));
- return el('article',{},el('h3',{},t),S(x.note)&&el('p',{},x.note),el('p',{className:'sub'},'提案：'+(M.includes(x.by)?nm(x.by):'家族')),
- el('div',{className:'v'},...V.map(([k,l,s])=>el('button',{'aria-pressed':String(!!me&&vote(i,me)===k),onclick:()=>{if(!me)return toast('先に、上で自分の名前を選んでください。');const id=i+'_'+me,m=me;save(id,()=>vote(i,m)===k?db.doc('votes/'+id).delete():db.doc('votes/'+id).set({idea:i,member:m,v:k}))}},s+' '+l))),
- el('div',{className:'pip'},...M.map(m=>el('span',{},nm(m)+' ',el('b',{},V.find(a=>a[0]===vote(i,m))?.[2]||'未')))),
- el('p',{className:all?'all':'sub'},all?'全員OK！':left.length?`行きたい ${y}人・あと${left.length}人が未投票`:`行きたい ${y}人・パスの人がいます`),
- el('div',{className:'row'},...act,el('button',{className:'txt',onclick:e=>del(e.currentTarget,()=>rm(i))},'消す')))}
+async function save(key,fn){if(!live||dead){toast('まだつながっていません');return false}if(busy.has(key))return false;busy.add(key);try{await fn();return true}catch{toast('保存できませんでした。もう一度押してください');return false}finally{busy.delete(key)}}
+const day=(s,n=0)=>{const a=/^(\d{4})-(\d\d)-(\d\d)$/.exec(S(s));if(!a)return'';const d=new Date(+a[1],a[2]-1,+a[3]+n);return `${d.getMonth()+1}/${d.getDate()}(${'日月火水木金土'[d.getDay()]})`},span=s=>day(s)+'〜'+day(s,2);
+const left=s=>{const a=S(s).split('-'),n=new Date();return Math.round((new Date(+a[0],a[1]-1,+a[2])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+const P=()=>Object.entries(D.members).map(([i,x])=>[i,obj(x)]).sort((a,b)=>(a[1].at||0)-(b[1].at||0)||a[0].localeCompare(b[0]));
+const nm=m=>S(obj(D.members[m]).name),av=(m,on=true)=>{const k=P().findIndex(p=>p[0]===m);return el('span',{className:'av'+(on?'':' off'),style:`background:${HUE[(k+HUE.length)%HUE.length]}`,title:nm(m)},[...nm(m)][0]||'?')};
+const likes=(i,m)=>obj(D.votes[i+'_'+m]).v==='yes',fans=i=>P().filter(p=>likes(i,p[0])).map(p=>p[0]),all=i=>fans(i).length>=Math.max(FAMILY,P().length);
+const like=(i,m)=>{if(!D.members[m])return who();const p='votes/'+i+'_'+m;return save(p,()=>likes(i,m)?db.del(p):db.set(p,{idea:i,member:m,v:'yes'}))};
+const rm=i=>save(i,async()=>{for(const k of Object.keys(D.votes))if(obj(D.votes[k]).idea===i)await db.del('votes/'+k);await db.del('ideas/'+i)});
+const twice=(b,fn)=>{if(b.dataset.a)fn();else{b.dataset.a=1;b.textContent='もう一度押すと消えます'}};
+const name=x=>x.cat==='日程'?span(x.start):S(x.title);
+// ---- 絵
+const ART={fun:['#7ad0ee','<path fill="#fff" d="M8 92c4-12 18-12 22-3 10-6 20 3 16 11H4z"/><path d="M46 62l-7 24M54 62l7 24" stroke="#1b2557" stroke-width="2"/><path fill="#d81e56" d="M50 14c-20 0-29 14-26 27 3 12 15 21 26 24 11-3 23-12 26-24 3-13-6-27-26-27z"/><path fill="#ffd84d" d="M50 14c-9 0-14 14-12 27 2 12 7 20 12 24 5-4 10-12 12-24 2-13-3-27-12-27z"/><path fill="#8b4a1f" d="M39 84h22l-3 16H42z"/>'],
+tower:['#ffb199','<circle cx="70" cy="34" r="15" fill="#fff3d0"/><path fill="#d3301f" d="M49 8h2l3 28h5l3 18h4l1 7h-5c3 16 9 28 17 39H67c-4-10-10-16-17-16s-13 6-17 16H21c8-11 14-23 17-39h-5l1-7h4l3-18h5z"/><path stroke="#fff" stroke-width="3" d="M37 70h26M41 42h18"/>'],
+gate:['#ffe9b8','<circle cx="50" cy="46" r="26" fill="#fff"/><path fill="#d3301f" d="M10 24q40 10 80 0l2 11q-42 9-84 0zM18 45h64v8H18zM27 32h9l-3 68H22zM64 32h9l5 68H67z"/><path fill="#1b2557" d="M9 20q41 10 82 0l1 6q-42 9-84 0z"/>'],
+food:['#ff9e5e','<path d="M36 34q-7-8 0-15t0-13M52 34q-7-8 0-15t0-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path fill="#ffe9b8" d="M16 52q34-16 68 0z"/><path fill="#1b2557" d="M12 50h76c0 24-14 38-26 40H38C26 88 12 74 12 50z"/><path stroke="#fff" stroke-width="3" fill="none" d="M20 62q30 9 60 0"/><path stroke="#8b2e10" stroke-width="4" d="M60 48l30-28M67 50l28-23"/>'],
+date:['#b9a5f0','<rect x="16" y="22" width="68" height="64" rx="9" fill="#fff"/><path fill="#d81e56" d="M16 42V31q0-9 9-9h50q9 0 9 9v11z"/><path stroke="#1b2557" stroke-width="6" stroke-linecap="round" d="M34 15v14M66 15v14"/><path fill="#1b2557" d="M27 52h11v9H27zM45 52h11v9H45zM62 52h11v9H62zM27 68h11v9H27z"/><path fill="#d81e56" d="M45 68h28v9H45z"/>'],
+pin:['#9adbc5','<path fill="#fff" d="M0 78l30-10 34 12 36-12v32H0z"/><path fill="#d81e56" d="M50 12c-16 0-27 12-27 26 0 19 27 42 27 42s27-23 27-42c0-14-11-26-27-26z"/><circle cx="50" cy="38" r="10" fill="#fff"/>']};
+const art=x=>{const t=S(x.title),k=x.cat==='日程'?'date':x.cat==='ごはん'?'food':/ディズニー|遊園|ランド|公園|水族|動物/.test(t)?'fun':/タワー|ツリー|展望/.test(t)?'tower':/寺|神社|神宮|浅草|初詣/.test(t)?'gate':'pin',s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('preserveAspectRatio','xMidYMid slice');s.setAttribute('aria-hidden','true');s.style.background=ART[k][0];s.innerHTML=ART[k][1];return s};
+const heart=()=>{const b=el('span');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.600a4.800 4.800 0 0 1 9 2.200C21 15 12 20.500 12 20.500z"/></svg>';return b.firstChild};
+// ---- 画面
+const card=([i,x])=>{const f=fans(i);return el('article',{className:'c'},art(x),el('button',{className:'m',onclick:()=>open(i)},el('h3',{},name(x)),x.day?el('span',{className:'sub'},x.day+'日目に決定　'):x.cat==='日程'&&D.trip.info?.start===x.start?el('span',{className:'sub'},'この日程に決定　'):'',all(i)?el('span',{className:'ok'},'全員いいね！'):'',el('span',{className:'fs'},...P().map(p=>av(p[0],f.includes(p[0]))))),
+ el('button',{className:'h','aria-pressed':String(f.includes(me)),'aria-label':name(x)+'に行きたい',onclick:()=>like(i,me)},heart(),String(f.length)))};
 function draw(){
- const a=document.activeElement;if(a&&a.matches('#pl input')){wait=true;return}wait=false;
- $('dates').textContent=D.trip.info?.start?span(D.trip.info.start)+'　2泊3日':'2泊3日・日程はこれから';
- $('who').replaceChildren(...M.map(m=>el('button',{'aria-pressed':String(me===m),onclick:()=>{me=m;put('trip-me',m);draw()}},nm(m))));
- const w=$('tw').value;$('tw').replaceChildren(el('option',{value:''},'だれでも'),...M.map(m=>el('option',{value:m},nm(m))));$('tw').value=w;
- const I=Object.entries(D.ideas).sort((p,q)=>(p[1].at||0)-(q[1].at||0)),sc=i=>M.reduce((s,m)=>s+({yes:2,ok:1,no:-2}[vote(i,m)]||0),0);
- const op=I.filter(([,x])=>!x.day);
- if(ok.size===5){
- $('il').replaceChildren(...(op.length?C.flatMap(c=>{const g=op.filter(([,x])=>(C.includes(x.cat)?x.cat:'その他')===c).sort((p,q)=>sc(q[0])-sc(p[0]));return g.length?[el('h2',{},c),...g.map(idea)]:[]}):[el('div',{className:'empty'},el('h3',{},'投票する案はまだありません'),el('p',{},'行きたい所や出発日を、上から出してみましょう。'))]));
- $('pl').replaceChildren(...[1,2,3].flatMap(n=>{const g=I.filter(([,x])=>x.day===n).sort((p,q)=>(S(p[1].time)||'99').localeCompare(S(q[1].time)||'99'));
-  return [el('h2',{},n+'日目'+(D.trip.info?.start?'　'+day(D.trip.info.start,n-1):'')),...(g.length?g.map(([i,x])=>el('article',{className:'day'},el('input',{type:'time',value:S(x.time),'aria-label':S(x.title)+'の時間',onchange:e=>upd(i,{time:e.target.value})}),el('h3',{},S(x.title)),el('span'),el('div',{},S(x.note)&&el('p',{className:'sub'},x.note),x.cat?el('button',{className:'txt',onclick:()=>upd(i,{day:0})},'案に戻す'):el('button',{className:'txt',onclick:e=>del(e.currentTarget,()=>rm(i))},'消す')))):[el('p',{className:'sub'},'まだ予定がありません。')])]}));
- const T=Object.entries(D.todos).sort((p,q)=>!!p[1].done-!!q[1].done||(p[1].at||0)-(q[1].at||0));
- $('tl').replaceChildren(...(T.length?[el('h2',{},`残り ${T.filter(t=>!t[1].done).length}件`)]:[el('div',{className:'empty'},el('h3',{},'準備リストは空です'),el('p',{},'よくある準備をまとめて入れることもできます。'),el('button',{onclick:()=>save('pre',async()=>{for(const [k,t] of PRE.entries())await db.doc('todos/pre'+k).set({title:t,who:'',done:false,at:Date.now()+k})})},'よくある準備を入れる'))]),
-  ...T.map(([i,x])=>{const n='c-'+i;return el('div',{className:'todo'+(x.done?' done':'')},el('input',{type:'checkbox',id:n,checked:!!x.done,onchange:async e=>{const c=e.target;if(!await save(i,()=>db.doc('todos/'+i).update({done:c.checked})))draw()}}),el('label',{htmlFor:n},el('span',{style:'font-size:16px'},S(x.title)),el('span',{className:'sub'},M.includes(x.who)?nm(x.who):'だれでも')),el('button',{className:'txt',onclick:e=>del(e.currentTarget,()=>save(i,()=>db.doc('todos/'+i).delete()))},'消す'))}))}
- $('st').hidden=ok.size===5&&!dead;$('st').firstChild.textContent=dead?'共有データにつながりません。Claude にログインして、招待されたアカウントで開き直してください。':late?'まだつながりません。通信状態を確認してください。つながると自動で表示されます。':'みんなのデータを読み込んでいます…';
+ if(document.activeElement?.matches('#plan input,#ed input')){wait=true;return}wait=false;
+ const msg=dead||(!live?(slow?'まだつながりません。通信状態を確認してください':'読み込み中…'):note);$('st').hidden=!msg;$('st').firstChild.textContent=msg;
+ const s=D.trip.info?.start,n=s?left(s):0;$('when').textContent=s?span(s)+(n>0?`　あと${n}日！`:''):'2泊3日・日程を決める';
+ $('me').replaceChildren(D.members[me]?av(me):el('span',{className:'av off'},'?'));
+ $('fab').textContent=tab==='prep'?'＋ 準備を足す':tab==='plan'?'＋ 予定を足す':'＋ 案を出す';
+ for(const b of document.querySelectorAll('[data-t]')){const on=b.dataset.t===tab;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on}
+ if(!live)return;
+ const I=Object.entries(D.ideas).map(([i,x])=>[i,obj(x)]);
+ const V=I.filter(([,x])=>x.cat).sort((a,b)=>fans(b[0]).length-fans(a[0]).length||(b[1].at||0)-(a[1].at||0));
+ $('ideas').replaceChildren(...(V.length?V.map(card):[el('div',{className:'box'},el('h2',{style:'margin-top:12px'},'最初の案を出そう'),el('p',{},'下の「案を出す」から、行きたい所をタップするだけです。'))]));
+ $('plan').replaceChildren(...[1,2,3].flatMap(d=>{const g=I.filter(([,x])=>x.day===d).sort((a,b)=>(S(a[1].time)||'99').localeCompare(S(b[1].time)||'99'));return[el('h2',{},d+'日目　'+(s?day(s,d-1):'')),el('div',{className:'box'},...(g.length?g.map(([i,x])=>el('div',{className:'li'},el('input',{type:'time',value:S(x.time),'aria-label':name(x)+'の時間',onchange:e=>save(i,()=>db.update('ideas/'+i,{time:e.target.value}))}),el('h3',{},name(x)),el('button',{className:'b',onclick:()=>open(i)},'変更'))):[el('p',{className:'sub',style:'padding:10px 0'},'まだ空いています')]))]}));
+ const T=Object.entries(D.todos).map(([i,x])=>[i,obj(x)]).sort((a,b)=>!!a[1].done-!!b[1].done||(a[1].at||0)-(b[1].at||0));
+ $('prep').replaceChildren(el('h2',{},T.length?`残り ${T.filter(t=>!t[1].done).length}件`:'準備はこれから'),el('div',{className:'box'},...(T.length?T.map(([i,x])=>el('div',{className:'li'},el('input',{type:'checkbox',id:'c-'+i,checked:!!x.done,onchange:async e=>{if(!await save(i,()=>db.update('todos/'+i,{done:e.target.checked})))draw()}}),el('label',{htmlFor:'c-'+i,className:x.done?'dn':''},S(x.title)),el('button',{className:'sub',onclick:e=>twice(e.currentTarget,()=>save(i,()=>db.del('todos/'+i)))},'消す'))):[el('p',{className:'sub',style:'padding:10px 0'},'「準備を足す」から、よくある持ち物をタップで入れられます')])));
+ if($('one').open)detail();people();
+ if(!asked){asked=true;if(!get('trip-how'))$('how').showModal();else if(!D.members[me])who()}
 }
 document.addEventListener('focusout',()=>setTimeout(()=>wait&&draw()));
-const tab=t=>{for(const b of document.querySelectorAll('[data-t]')){const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on}};
-const fromHash=()=>{const h=location.hash.slice(1);tab(['ideas','plan','prep'].includes(h)?h:'ideas')};
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t;tab(b.dataset.t)});addEventListener('hashchange',fromHash);fromHash();
-$('ns').append(...M.map((m,k)=>el('label',{},(k+1)+'人目',el('input',{id:'n'+m,maxLength:12}))));
-$('ed').onclick=()=>{const f=$('nf');f.hidden=!f.hidden;if(!f.hidden)M.forEach(m=>$('n'+m).value=S(D.members[m]?.name))};
-$('nf').onsubmit=async e=>{e.preventDefault();if(await save('names',async()=>{for(const m of M){const v=$('n'+m).value.trim();if(v&&v!==D.members[m]?.name)await db.doc('members/'+m).set({name:v})}}))$('nf').hidden=true};
-const kind=()=>{const d=$('cat').value==='日程';$('ld').hidden=!d;$('lt').hidden=d};$('cat').onchange=kind;kind();
-$('f1').onsubmit=async e=>{e.preventDefault();const c=$('cat').value,d=c==='日程',t=$('ti').value.trim(),s=$('sd').value;if(d?!s:!t)return toast(d?'出発する日を選んでください。':'案を入力してください。');
- const x={cat:c,title:d?'':t,note:$('no').value.trim(),by:me||'',day:0,time:'',at:Date.now()};if(d)x.start=s;if(await save('add',()=>db.collection('ideas').add(x))){$('ti').value=$('no').value=$('sd').value='';toast('案を出しました')}};
-$('f2').onsubmit=async e=>{e.preventDefault();const t=$('pt').value.trim();if(!t)return toast('予定を入力してください。');if(await save('add2',()=>db.collection('ideas').add({cat:'',title:t,note:'',by:me||'',day:+$('pd').value,time:$('pc').value,at:Date.now()})))$('pt').value=$('pc').value=''};
-$('f3').onsubmit=async e=>{e.preventDefault();const t=$('tt').value.trim();if(!t)return toast('内容を入力してください。');if(await save('add3',()=>db.collection('todos').add({title:t,who:$('tw').value,done:false,at:Date.now()})))$('tt').value=''};
-draw();
-const timer=setTimeout(()=>{late=true;draw()},10000);
-(async()=>{db=await window.claude?.use?.('db')??null;if(!db){dead=true;clearTimeout(timer);return draw()}
-for(const k in D)db.collection(k).onSnapshot(s=>{D[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache){ok.add(k);if(ok.size===5)clearTimeout(timer)}draw()},()=>{dead=true;clearTimeout(timer);draw()})})().catch(()=>{dead=true;draw()});
+function open(i){cur=i;detail();if(!$('one').open)$('one').showModal()}
+function detail(){const i=cur,x=D.ideas[i]&&obj(D.ideas[i]);if(!x)return $('one').close();$('oh').textContent=name(x);const s=D.trip.info?.start;
+ $('ob').replaceChildren(...(x.cat?[el('p',{className:'sub'},'いいね（スマホがない人の分もここで押せます）'),el('div',{className:'chips'},...P().map(([m])=>el('button',{'aria-pressed':String(likes(i,m)),onclick:()=>like(i,m)},nm(m))))]:[]),
+ ...(x.cat==='日程'?[el('button',{className:'go',onclick:()=>save(i,()=>db.set('trip/info',{start:x.start}))},s===x.start?'この日程に決まりました':'この日程に決める')]:[el('p',{className:'sub'},'しおりに入れる日'),el('div',{className:'chips'},...[1,2,3].map(n=>el('button',{'aria-pressed':String(x.day===n),onclick:()=>save(i,()=>db.update('ideas/'+i,{day:x.day===n&&x.cat?0:n}))},n+'日目')))]),
+ el('button',{className:'sub',onclick:e=>twice(e.currentTarget,async()=>{if(await rm(i))$('one').close()})},'これを消す'))}
+const Q={'行きたい所':['東京ディズニーランド','東京ディズニーシー','東京タワー','スカイツリー','浅草寺','上野動物園','お台場','渋谷'],'ごはん':['お寿司','ラーメン','もんじゃ焼き','焼肉','パークで食べ歩き'],prep:['パークのチケット','ホテルの予約','行き帰りの切符','パークの公式アプリ','モバイルバッテリー','あたたかい上着','カイロ','常備薬・保険証'],plan:['出発','ホテルにチェックイン','ホテルを出る','おみやげを買う','帰る']};
+function sheet(){const k=tab==='ideas'?kind:tab,d=k==='日程';$('ah').textContent=tab==='prep'?'準備を足す':tab==='plan'?'予定を足す':'案を出す';
+ $('kd').hidden=tab==='prep';$('kd').replaceChildren(...(tab==='plan'?[1,2,3].map(n=>el('button',{'aria-pressed':String(pday===n),onclick:()=>{pday=n;sheet()}},n+'日目')):['行きたい所','ごはん','日程'].map(c=>el('button',{'aria-pressed':String(kind===c),onclick:()=>{kind=c;sheet()}},c))));
+ const have=new Set([...Object.values(tab==='prep'?D.todos:tab==='plan'?{}:D.ideas)].map(x=>S(obj(x).title)));
+ $('qk').replaceChildren(...(Q[k]||[]).filter(t=>!have.has(t)).map(t=>el('button',{onclick:()=>post(t)},'＋ '+t)));$('qh').hidden=$('qk').hidden=d;$('af').hidden=d;$('df').hidden=!d;$('tx').placeholder=tab==='prep'?'ほかの準備を入力':'自由に入力';}
+let pday=1;
+async function post(t,start){const at=Date.now(),id=uid(),mine=D.members[me]?me:'',t0=tab;
+ const ok=await save('post',async()=>{if(t0==='prep')return db.set('todos/'+id,{title:t,done:false,at});
+ const x={cat:t0==='plan'?'':start?'日程':kind,title:t,by:mine,day:t0==='plan'?pday:0,time:'',at};if(start)x.start=start;await db.set('ideas/'+id,x);if(mine&&t0==='ideas')await db.set('votes/'+id+'_'+mine,{idea:id,member:mine,v:'yes'})});
+ if(ok){toast('入れました');sheet()}return ok}
+$('fab').onclick=()=>{sheet();$('add').showModal()};
+$('when').onclick=()=>{go('ideas');kind='日程';sheet();$('add').showModal()};
+$('af').onsubmit=async e=>{e.preventDefault();const t=$('tx').value.trim();if(!t)return toast('内容を入力してください');if(await post(t)){$('tx').value='';$('add').close()}};
+$('df').onsubmit=async e=>{e.preventDefault();const s=$('sd').value;if(!s)return toast('日付を選んでください');if(await post('',s)){$('sd').value='';$('add').close()}};
+function people(){$('ph').textContent=D.members[me]?'家族のなまえ':'あなたはだれ？';$('pb').replaceChildren(...P().map(([m])=>el('button',{'aria-pressed':String(m===me),onclick:()=>{me=m;put('trip-me',m);draw();$('ppl').close()}},nm(m))));
+ $('ed').replaceChildren(...(D.members[me]?[el('p',{className:'sub',style:'margin-top:18px'},'名前を直す・消す'),...P().map(([m])=>el('div',{className:'li'},av(m),el('input',{value:nm(m),maxLength:10,'aria-label':nm(m)+'の名前',onchange:e=>{const v=e.target.value.trim();if(v)save(m,()=>db.update('members/'+m,{name:v}))}}),el('button',{className:'sub',onclick:e=>twice(e.currentTarget,()=>save(m,async()=>{for(const k of Object.keys(D.votes))if(obj(D.votes[k]).member===m)await db.del('votes/'+k);await db.del('members/'+m)}))},'消す')))]:[]))}
+function who(){people();if(!$('ppl').open)$('ppl').showModal()}
+const join=async self=>{const v=$('nn').value.trim();if(!v)return toast('名前を入力してください');if(P().some(p=>nm(p[0])===v))return toast('同じ名前があります。上の名前をタップしてください');const m=uid();if(await save('join',()=>db.set('members/'+m,{name:v,at:Date.now()}))){$('nn').value='';if(self){me=m;put('trip-me',m);$('ppl').close()}else toast(v+'を追加しました');draw()}};
+$('pf').onsubmit=e=>{e.preventDefault();join(true)};$('kid').onclick=()=>join(false);$('me').onclick=()=>live?who():toast('読み込み中です');
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
+$('hb').onclick=()=>$('how').showModal();$('how').onclose=()=>{put('trip-how','1');if(live&&!D.members[me])who()};
+const go=t=>{tab=t;draw();scrollTo(0,0)};document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
+draw();const timer=setTimeout(()=>{slow=true;draw()},10000),bad=t=>{dead=t;clearTimeout(timer);draw()};
+(async()=>{
+ if(FIREBASE_URL){const k=(/^#t=([A-Za-z0-9]{24,64})$/.exec(location.hash)||[])[1]||get('trip-key');if(!k)return bad('家族から届いたリンクで開いてください');put('trip-key',k);db=fireStore(k)}
+ else if(window.claude?.use){db=await claudeStore();if(!db)return bad('Claude にログインして開いてください')}
+ else{db=tryStore();note='お試し表示です。入力した内容は保存されません'}
+ db.start(ok=>{if(ok){live=true;clearTimeout(timer)}draw()},()=>bad('つながりが切れました。開き直してください'));
+})().catch(()=>bad('読み込めませんでした。開き直してください'));
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
