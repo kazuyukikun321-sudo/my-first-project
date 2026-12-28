@@ -57,7 +57,7 @@ dialog h2{margin:0 0 12px}.top{display:flex;justify-content:space-between;align-
 <script>{
 // ログインなし版の設定。Firebase Realtime Database の URL を入れると有効になる。
 // 旅行ごとの合い言葉はここに書かず、家族に送るリンクの #t=... に入れる。
-const FIREBASE_URL='';
+const FIREBASE_URL='https://kazukun-6b809-default-rtdb.asia-southeast1.firebasedatabase.app';
 const $=i=>document.getElementById(i),KEYS=['members','ideas','votes','todos','trip'],HUE=['#d81e56','#0b7285','#7a3fc4','#b3480b','#2f6b2f','#30489e'],FAMILY=5;
 const D={};KEYS.forEach(k=>D[k]={});let live=false,dead='',slow=false,wait=false,tab='ideas',kind='行きたい所',cur=null,asked=false;
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -147,8 +147,8 @@ $('hb').onclick=()=>$('how').showModal();$('how').onclose=()=>{put('trip-how','1
 const go=t=>{tab=t;draw();scrollTo(0,0)};document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 draw();const timer=setTimeout(()=>{slow=true;draw()},10000),bad=t=>{dead=t;clearTimeout(timer);draw()};
 (async()=>{
- if(FIREBASE_URL){const k=(/^#t=([A-Za-z0-9]{24,64})$/.exec(location.hash)||[])[1]||get('trip-key');if(!k)return bad('家族から届いたリンクで開いてください');put('trip-key',k);db=fireStore(k)}
- else if(window.claude?.use){db=await claudeStore();if(!db)return bad('Claude にログインして開いてください')}
+ if(window.claude?.use){db=await claudeStore();if(!db)return bad('Claude にログインして開いてください')}
+ else if(FIREBASE_URL){const k=(/^#t=([A-Za-z0-9]{24,64})$/.exec(location.hash)||[])[1]||get('trip-key');if(!k)return bad('家族から届いたリンクで開いてください');put('trip-key',k);db=fireStore(k)}
  else{db=tryStore();note='お試し表示です。入力した内容は保存されません'}
  db.start(ok=>{if(ok){live=true;clearTimeout(timer)}draw()},()=>bad('つながりが切れました。開き直してください'));
 })().catch(()=>bad('読み込めませんでした。開き直してください'));
