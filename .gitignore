@@ -1,0 +1,19 @@
+# パスワードや API キーなどの秘密情報
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 自動で作られるもの
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+*.log
+
+# 端末が勝手に作るファイル
+.DS_Store
+Thumbs.db
