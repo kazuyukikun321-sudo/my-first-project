@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>家族の東京旅行</title>
+<meta name="claude:search" content="A shared family trip planner in Japanese for a three-day Tokyo trip. Five family members suggest dates, places and meals, vote on each idea, and move decided ones into a day-by-day itinerary, with a packing and to-do checklist. Phone layout with a peach dawn skyline and a red tower. Also known as a group travel poll, itinerary or tabi no shiori.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#24101f);--ink:light-dark(#3b1533,#ffeae2);--soft:light-dark(#ffece4,#3a1c32);--sub:light-dark(#76526c,#d6b3c6);--red:light-dark(#c92a1a,#ff8a72);--on:light-dark(#fff,#2a0f1f);--line:light-dark(#e9cfc8,#5b3850)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.in{max-width:760px;margin:auto;padding-inline:16px}
+header{background:#ffc9b2;color:#3b1533;position:relative;overflow:hidden;height:220px}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .in{position:relative;padding-top:22px}
+h1{font-size:34px;font-weight:900;line-height:1.1;margin:0 0 6px}
+header p{margin:0;font-weight:700}
+h2{font-size:21px;font-weight:900;margin:30px 0 8px}
+h3{font-size:18px;font-weight:700;margin:0;overflow-wrap:anywhere}
+p{margin:6px 0}.sub{color:var(--sub);font-size:14px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:12px}
+button{border:1.5px solid var(--line);background:var(--bg);padding:6px 14px;font-weight:700;cursor:pointer}
+button.go,button[aria-pressed=true],button[aria-selected=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+button:disabled{opacity:.5}
+button.txt{border:0;background:none;color:var(--sub);padding-inline:6px;font-size:14px}
+input,select{font-size:16px;border:1.5px solid var(--line);background:var(--bg);padding:6px 12px;width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who{background:var(--soft);padding-block:12px}
+#tabs{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1.5px solid var(--line);padding-block:8px}
+#tabs .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tabs button{padding-inline:2px}
+form{background:var(--soft);border-radius:18px;padding:14px;display:grid;gap:10px;margin-top:18px}
+label{display:grid;gap:3px;font-size:14px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+article{padding:16px 0;border-bottom:1.5px solid var(--line)}
+.v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.v button{padding-inline:2px}
+.pip{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 14px}.pip b{color:var(--red)}
+.all{color:var(--red);font-weight:900}
+.day{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 12px;align-items:center}
+.day input{padding-inline:8px}
+.todo{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1.5px solid var(--line);padding:8px 0}
+.todo input{width:26px;min-height:26px;height:26px;accent-color:var(--red);margin:auto}.done span:first-child{text-decoration:line-through;opacity:.65}
+.empty{background:var(--soft);border-radius:18px;padding:22px 16px;margin-top:18px}
+#st{background:var(--ink);color:var(--bg);padding:10px 0;font-size:14px}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:500px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;z-index:5}
+main{padding-bottom:90px}
+</style></head><body>
+<header>
+<svg viewBox="0 0 760 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd9c4"/><stop offset="1" stop-color="#ffab93"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h760v220H0z"/><circle cx="560" cy="142" r="58" fill="#fff3df"/>
+<path fill="#f39a88" d="M0 176h40v-22h46v14h38v-32h34v28h60v-16h44v24h52v-40h36v30h58v-18h40v26h54v-34h40v24h60v-14h50v28h50v-36h38v84H0z"/>
+<g fill="none" stroke="#a8466a" stroke-width="4"><circle cx="478" cy="158" r="36"/><path d="M478 122v72M442 158h72M453 133l50 50M503 133l-50 50M478 158l-20 62M478 158l20 62"/></g>
+<g fill="#c92a1a"><path d="M661 30h4l3 48h-10z"/><path d="M656 76h14l4 34h-22z"/><path d="M646 108h34v11h-34z" fill="#fff3df"/><path d="M650 119h26c4 40 16 74 36 101h-20c-8-22-18-34-29-34s-21 12-29 34h-20c20-27 32-61 36-101z"/></g>
+<path d="M663 30h2l3 48h2l4 32h-11zM663 119h13c4 40 16 74 36 101h-20c-8-22-18-34-29-34z" fill="#8f1b1c" opacity=".45"/>
+<path d="M640 158h46M634 178h58" stroke="#fff3df" stroke-width="4"/>
+<path fill="#5c2148" d="M0 206h70v-14h52v10h80v-18h40v16h90v-10h60v14h110v-12h50v12h208v16H0z"/></svg>
+<div class="in"><h1>家族の東京旅行</h1><p id="dates">2泊3日</p></div></header>
+<div id="st" role="status"><div class="in">みんなのデータを読み込んでいます…</div></div>
+<div class="who"><div class="in"><div class="row" style="justify-content:space-between"><b>だれとして投票する？</b><button class="txt" id="ed">名前を変える</button></div>
+<div class="row" id="who"></div><p class="sub">スマホがない人の分は、その人の名前を選べば代わりに投票できます。</p>
+<form id="nf" hidden><div id="ns" class="two"></div><button class="go">名前を保存</button></form></div></div>
+<nav id="tabs"><div class="in" role="tablist"><button role="tab" data-t="ideas">案と投票</button><button role="tab" data-t="plan">しおり</button><button role="tab" data-t="prep">準備</button></div></nav>
+<main class="in">
+<section id="ideas"><form id="f1"><div class="two"><label>種類<select id="cat"><option>行きたい所</option><option>ごはん</option><option>日程</option><option>その他</option></select></label><label id="ld" hidden>出発する日<input type="date" id="sd"></label></div>
+<label id="lt">案<input id="ti" maxlength="60" placeholder="例：浅草で食べ歩き"></label><label>ひとこと（なくてもOK）<input id="no" maxlength="120"></label><button class="go">案を出す</button></form><div id="il"></div></section>
+<section id="plan" hidden><div id="pl"></div><form id="f2"><b>決まっている予定を入れる</b><label>予定<input id="pt" maxlength="60" placeholder="例：ホテルにチェックイン"></label><div class="two"><label>日<select id="pd"><option value="1">1日目</option><option value="2">2日目</option><option value="3">3日目</option></select></label><label>時間<input type="time" id="pc"></label></div><button class="go">予定に入れる</button></form></section>
+<section id="prep" hidden><form id="f3"><label>やること・持ち物<input id="tt" maxlength="60" placeholder="例：モバイルバッテリー"></label><label>担当<select id="tw"></select></label><button class="go">追加</button></form><div id="tl"></div></section>
+</main><div id="toast" role="alert" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),M=['m1','m2','m3','m4','m5'],V=[['yes','行きたい','○'],['ok','まあOK','△'],['no','パス','×']],
+C=['日程','行きたい所','ごはん','その他'],PRE=['パークチケットを買う','ホテルを予約する','行き帰りの切符を取る','パークの公式アプリを入れる','モバイルバッテリー','あたたかい上着・カイロ','常備薬・保険証'];
+const D={members:{},ideas:{},votes:{},todos:{},trip:{}},ok=new Set();let db=null,late=false,dead=false,wait=false;
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let me=M.includes(get('trip-me'))?get('trip-me'):null;
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null&&x!==false));return e};
+const S=x=>typeof x==='string'?x:'',nm=m=>S(D.members[m]?.name)||'家族'+m[1];
+const day=(s,n=0)=>{const a=/^(\d{4})-(\d\d)-(\d\d)$/.exec(S(s));if(!a)return'';const d=new Date(+a[1],a[2]-1,+a[3]+n);return `${d.getMonth()+1}/${d.getDate()}(${'日月火水木金土'[d.getDay()]})`};
+const span=s=>day(s)+'〜'+day(s,2);
+let tm;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,4500)};
+const ready=()=>{if(db&&!dead&&ok.size===5)return true;toast('まだつながっていません。少し待ってからもう一度押してください。');return false};
+const busy=new Set();
+async function save(key,fn){if(!ready()||busy.has(key))return false;busy.add(key);try{await fn();return true}catch(e){toast(e?.code==='invalid_argument'?'保存できませんでした。編集者として招待されているか確認してください。':e?.code==='quota_exceeded'?'保存できる量がいっぱいです。':'保存できませんでした。もう一度試してください。');return false}finally{busy.delete(key)}}
+const vote=(i,m)=>D.votes[i+'_'+m]?.v;
+const del=(b,fn)=>{if(b.dataset.a)fn();else{b.dataset.a=1;b.textContent='もう一度押すと消えます'}};
+const rm=i=>save(i,async()=>{for(const m of M)if(vote(i,m))await db.doc('votes/'+i+'_'+m).delete();await db.doc('ideas/'+i).delete()});
+const upd=(i,d)=>save(i,()=>db.doc('ideas/'+i).update(d));
+function idea([i,x]){
+ const y=M.filter(m=>vote(i,m)==='yes').length,left=M.filter(m=>!vote(i,m)),t=x.cat==='日程'?span(x.start):S(x.title);
+ const all=!left.length&&!M.some(m=>vote(i,m)==='no');
+ const act=x.cat==='日程'?[el('button',{onclick:()=>save(i,async()=>{await db.doc('trip/info').set({start:x.start});toast(t+' に決まりました')})},D.trip.info?.start===x.start?'この日程に決定済み':'この日程に決める')]
+ :[1,2,3].map(n=>el('button',{onclick:async()=>{if(await upd(i,{day:n}))toast(n+'日目のしおりに入れました')}},n+'日目に入れる'));
+ return el('article',{},el('h3',{},t),S(x.note)&&el('p',{},x.note),el('p',{className:'sub'},'提案：'+(M.includes(x.by)?nm(x.by):'家族')),
+ el('div',{className:'v'},...V.map(([k,l,s])=>el('button',{'aria-pressed':String(!!me&&vote(i,me)===k),onclick:()=>{if(!me)return toast('先に、上で自分の名前を選んでください。');const id=i+'_'+me,m=me;save(id,()=>vote(i,m)===k?db.doc('votes/'+id).delete():db.doc('votes/'+id).set({idea:i,member:m,v:k}))}},s+' '+l))),
+ el('div',{className:'pip'},...M.map(m=>el('span',{},nm(m)+' ',el('b',{},V.find(a=>a[0]===vote(i,m))?.[2]||'未')))),
+ el('p',{className:all?'all':'sub'},all?'全員OK！':left.length?`行きたい ${y}人・あと${left.length}人が未投票`:`行きたい ${y}人・パスの人がいます`),
+ el('div',{className:'row'},...act,el('button',{className:'txt',onclick:e=>del(e.currentTarget,()=>rm(i))},'消す')))}
+function draw(){
+ const a=document.activeElement;if(a&&a.matches('#pl input')){wait=true;return}wait=false;
+ $('dates').textContent=D.trip.info?.start?span(D.trip.info.start)+'　2泊3日':'2泊3日・日程はこれから';
+ $('who').replaceChildren(...M.map(m=>el('button',{'aria-pressed':String(me===m),onclick:()=>{me=m;put('trip-me',m);draw()}},nm(m))));
+ const w=$('tw').value;$('tw').replaceChildren(el('option',{value:''},'だれでも'),...M.map(m=>el('option',{value:m},nm(m))));$('tw').value=w;
+ const I=Object.entries(D.ideas).sort((p,q)=>(p[1].at||0)-(q[1].at||0)),sc=i=>M.reduce((s,m)=>s+({yes:2,ok:1,no:-2}[vote(i,m)]||0),0);
+ const op=I.filter(([,x])=>!x.day);
+ if(ok.size===5){
+ $('il').replaceChildren(...(op.length?C.flatMap(c=>{const g=op.filter(([,x])=>(C.includes(x.cat)?x.cat:'その他')===c).sort((p,q)=>sc(q[0])-sc(p[0]));return g.length?[el('h2',{},c),...g.map(idea)]:[]}):[el('div',{className:'empty'},el('h3',{},'投票する案はまだありません'),el('p',{},'行きたい所や出発日を、上から出してみましょう。'))]));
+ $('pl').replaceChildren(...[1,2,3].flatMap(n=>{const g=I.filter(([,x])=>x.day===n).sort((p,q)=>(S(p[1].time)||'99').localeCompare(S(q[1].time)||'99'));
+  return [el('h2',{},n+'日目'+(D.trip.info?.start?'　'+day(D.trip.info.start,n-1):'')),...(g.length?g.map(([i,x])=>el('article',{className:'day'},el('input',{type:'time',value:S(x.time),'aria-label':S(x.title)+'の時間',onchange:e=>upd(i,{time:e.target.value})}),el('h3',{},S(x.title)),el('span'),el('div',{},S(x.note)&&el('p',{className:'sub'},x.note),x.cat?el('button',{className:'txt',onclick:()=>upd(i,{day:0})},'案に戻す'):el('button',{className:'txt',onclick:e=>del(e.currentTarget,()=>rm(i))},'消す')))):[el('p',{className:'sub'},'まだ予定がありません。')])]}));
+ const T=Object.entries(D.todos).sort((p,q)=>!!p[1].done-!!q[1].done||(p[1].at||0)-(q[1].at||0));
+ $('tl').replaceChildren(...(T.length?[el('h2',{},`残り ${T.filter(t=>!t[1].done).length}件`)]:[el('div',{className:'empty'},el('h3',{},'準備リストは空です'),el('p',{},'よくある準備をまとめて入れることもできます。'),el('button',{onclick:()=>save('pre',async()=>{for(const [k,t] of PRE.entries())await db.doc('todos/pre'+k).set({title:t,who:'',done:false,at:Date.now()+k})})},'よくある準備を入れる'))]),
+  ...T.map(([i,x])=>{const n='c-'+i;return el('div',{className:'todo'+(x.done?' done':'')},el('input',{type:'checkbox',id:n,checked:!!x.done,onchange:async e=>{const c=e.target;if(!await save(i,()=>db.doc('todos/'+i).update({done:c.checked})))draw()}}),el('label',{htmlFor:n},el('span',{style:'font-size:16px'},S(x.title)),el('span',{className:'sub'},M.includes(x.who)?nm(x.who):'だれでも')),el('button',{className:'txt',onclick:e=>del(e.currentTarget,()=>save(i,()=>db.doc('todos/'+i).delete()))},'消す'))}))}
+ $('st').hidden=ok.size===5&&!dead;$('st').firstChild.textContent=dead?'共有データにつながりません。Claude にログインして、招待されたアカウントで開き直してください。':late?'まだつながりません。通信状態を確認してください。つながると自動で表示されます。':'みんなのデータを読み込んでいます…';
+}
+document.addEventListener('focusout',()=>setTimeout(()=>wait&&draw()));
+const tab=t=>{for(const b of document.querySelectorAll('[data-t]')){const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on}};
+const fromHash=()=>{const h=location.hash.slice(1);tab(['ideas','plan','prep'].includes(h)?h:'ideas')};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t;tab(b.dataset.t)});addEventListener('hashchange',fromHash);fromHash();
+$('ns').append(...M.map((m,k)=>el('label',{},(k+1)+'人目',el('input',{id:'n'+m,maxLength:12}))));
+$('ed').onclick=()=>{const f=$('nf');f.hidden=!f.hidden;if(!f.hidden)M.forEach(m=>$('n'+m).value=S(D.members[m]?.name))};
+$('nf').onsubmit=async e=>{e.preventDefault();if(await save('names',async()=>{for(const m of M){const v=$('n'+m).value.trim();if(v&&v!==D.members[m]?.name)await db.doc('members/'+m).set({name:v})}}))$('nf').hidden=true};
+const kind=()=>{const d=$('cat').value==='日程';$('ld').hidden=!d;$('lt').hidden=d};$('cat').onchange=kind;kind();
+$('f1').onsubmit=async e=>{e.preventDefault();const c=$('cat').value,d=c==='日程',t=$('ti').value.trim(),s=$('sd').value;if(d?!s:!t)return toast(d?'出発する日を選んでください。':'案を入力してください。');
+ const x={cat:c,title:d?'':t,note:$('no').value.trim(),by:me||'',day:0,time:'',at:Date.now()};if(d)x.start=s;if(await save('add',()=>db.collection('ideas').add(x))){$('ti').value=$('no').value=$('sd').value='';toast('案を出しました')}};
+$('f2').onsubmit=async e=>{e.preventDefault();const t=$('pt').value.trim();if(!t)return toast('予定を入力してください。');if(await save('add2',()=>db.collection('ideas').add({cat:'',title:t,note:'',by:me||'',day:+$('pd').value,time:$('pc').value,at:Date.now()})))$('pt').value=$('pc').value=''};
+$('f3').onsubmit=async e=>{e.preventDefault();const t=$('tt').value.trim();if(!t)return toast('内容を入力してください。');if(await save('add3',()=>db.collection('todos').add({title:t,who:$('tw').value,done:false,at:Date.now()})))$('tt').value=''};
+draw();
+const timer=setTimeout(()=>{late=true;draw()},10000);
+(async()=>{db=await window.claude?.use?.('db')??null;if(!db){dead=true;clearTimeout(timer);return draw()}
+for(const k in D)db.collection(k).onSnapshot(s=>{D[k]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache){ok.add(k);if(ok.size===5)clearTimeout(timer)}draw()},()=>{dead=true;clearTimeout(timer);draw()})})().catch(()=>{dead=true;draw()});
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
