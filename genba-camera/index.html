@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>現場カメラ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc81f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="現場カメラ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<header>
+  <button id="back" hidden>現場の一覧へ</button>
+  <h1 id="title">現場カメラ</h1>
+  <p id="ready" role="status">準備しています</p>
+</header>
+
+<main id="home">
+  <button class="main big" id="newSite">新しい現場を作る</button>
+  <div id="sites"></div>
+</main>
+
+<main id="site" hidden>
+  <label>現場名<input id="name" maxlength="60" placeholder="例：〇〇ビル 3階"></label>
+  <p class="hint">いつの写真か</p>
+  <div class="stages" id="stages"></div>
+  <button class="main big" id="shoot">写真を撮る</button>
+  <button id="choose">撮ってある写真から選ぶ</button>
+  <p id="msg" role="status" hidden></p>
+  <div id="photos"></div>
+  <button class="dark" id="openSend">ネットにつないだら：写真を渡す</button>
+  <button class="red" id="delSite">この現場を消す</button>
+</main>
+
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="lib" accept="image/*" multiple hidden>
+
+<dialog id="photo" aria-label="写真">
+  <img id="big" alt="撮った写真">
+  <p class="hint" id="when"></p>
+  <label>いつの写真か<select id="pStage"></select></label>
+  <label>ひとこと（なくてもよい）<input id="pMemo" maxlength="200" placeholder="例：右側に配管あり"></label>
+  <button class="main" id="pClose">閉じる</button>
+  <button class="red" id="pDel">この写真を消す</button>
+</dialog>
+
+<dialog id="send" aria-label="写真を渡す">
+  <h2>写真を渡す</h2>
+  <ol>
+    <li>下のボタンで、写真をスマホの写真アプリかファイルに保存する</li>
+    <li>Claudeで「現場調査ノート」を開き、「写真を入れる」で同じ区分の写真を選ぶ</li>
+    <li>Claudeが写真を見て、説明と矢印を下書きする</li>
+  </ol>
+  <div id="sendList"></div>
+  <p id="sendMsg" role="status" hidden></p>
+  <button id="sClose">閉じる</button>
+</dialog>
+
+<dialog id="ask" aria-label="確認">
+  <p id="askText"></p>
+  <button class="red" id="askYes">消す</button>
+  <button id="askNo">やめる</button>
+</dialog>
+
+<script src="app.js"></script>
+</body></html>
